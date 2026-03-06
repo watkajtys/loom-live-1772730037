@@ -2,9 +2,9 @@
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Solarized High-Density Review</title>
+<title>CORE: Interactive Pin Console</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -12,20 +12,20 @@
             theme: {
                 extend: {
                     colors: {
-                        "base03": "#002b36", // Deep Navy
-                        "base02": "#073642", // Grayish Navy
-                        "base01": "#586e75",
-                        "base00": "#657b83",
-                        "base0": "#839496",
-                        "silver": "#C0C0C0",
-                        "cyan": "#2aa198",
-                        "magenta": "#d33682",
-                        "violet": "#6c71c4",
-                        "blue": "#268bd2",
-                        "red": "#dc322f",
+                        "obsidian-slate": "#0f1115",
+                        "industrial-orange": "#f97316",
+                        "console-border": "#27272a",
+                        "console-surface": "#18181b",
+                        "ghost-text": "#3f3f46",
                     },
                     fontFamily: {
-                        "mono": ["Roboto Mono", "monospace"]
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                        "ibm": ["IBM Plex Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "none": "0px",
+                        "DEFAULT": "0px",
                     },
                 },
             },
@@ -34,225 +34,182 @@
 <style type="text/tailwindcss">
         @layer base {
             body {
-                @apply bg-base03 text-silver font-mono;
+                @apply bg-obsidian-slate text-zinc-300 font-display selection:bg-industrial-orange/30;
             }
         }
-        .solarized-border {
-            border: 1px solid #073642;
+        .brutalist-border {
+            border: 1px solid #27272a;
         }
         .scanline {
-            background: linear-gradient(to bottom, rgba(42,161,152,0) 50%, rgba(42,161,152,0.05) 50%);
+            background: linear-gradient(to bottom, rgba(249, 115, 22, 0.03) 50%, rgba(0,0,0,0.1) 50%);
             background-size: 100% 4px;
         }
-        .scrollbar-hide::-webkit-scrollbar {
-            display: none;
+        .industrial-grid {
+            background-image: radial-gradient(circle, #27272a 1px, transparent 1px);
+            background-size: 24px 24px;
         }
         .monospaced-ui {
-            font-family: 'Roboto Mono', monospace;
-            letter-spacing: -0.02em;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.075em;
+        }
+        .terminal-text {
+            font-family: 'IBM Plex Mono', monospace;
+            line-height: 1.6;
+        }
+        .pin-beam {
+            background: linear-gradient(to bottom, transparent, rgba(249, 115, 22, 0.4), transparent);
+            width: 2px;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.6);
+        }
+        .heavy-pin {
+            clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 50% 100%, 0% 70%);
+        }
+        .quick-edit-menu {
+            display: none;
+        }
+        .pin-container:hover .quick-edit-menu {
+            display: flex;
         }
     </style>
 </head>
-<body class="selection:bg-cyan/30">
-<div class="flex flex-col h-screen w-full overflow-hidden">
-<header class="flex h-12 items-center justify-between solarized-border bg-base02 px-4 monospaced-ui">
+<body class="h-screen w-full overflow-hidden">
+<div class="flex flex-col h-screen w-full">
+<header class="flex h-12 items-center justify-between border-b border-console-border bg-console-surface px-4 monospaced-ui text-[11px]">
 <div class="flex items-center gap-6">
-<div class="flex items-center gap-2 text-cyan">
-<span class="material-symbols-outlined text-xl">precision_manufacturing</span>
-<span class="font-bold text-sm tracking-tight">SOLARIZED_REVIEW v4.0</span>
+<div class="flex items-center gap-2 text-industrial-orange">
+<span class="material-symbols-outlined text-lg">push_pin</span>
+<span class="font-bold tracking-tighter">CORE_CONSOLE_V1.5 // PIN_INTERACTIVE</span>
 </div>
-<nav class="hidden md:flex items-center gap-6 text-[10px] text-base01">
-<a class="hover:text-cyan transition-colors" href="#">SESSION_MGR</a>
-<span class="text-base03">/</span>
-<a class="text-silver border-b border-cyan" href="#">REVIEW_PRJ_449</a>
-<span class="text-base03">/</span>
-<a class="hover:text-cyan transition-colors" href="#">METADATA</a>
+<nav class="hidden md:flex items-center gap-6 text-zinc-500">
+<span class="text-zinc-800">|</span>
+<a class="hover:text-industrial-orange transition-colors" href="#">DASHBOARD</a>
+<a class="text-industrial-orange underline underline-offset-4 decoration-2" href="#">LOG_SESSIONS</a>
+<a class="hover:text-industrial-orange transition-colors" href="#">ARCHIVE_PBF</a>
 </nav>
 </div>
-<div class="flex items-center gap-3">
-<div class="flex items-center gap-2 bg-base03 px-2 py-0.5 solarized-border">
-<div class="w-1.5 h-1.5 rounded-full bg-red animate-pulse"></div>
-<span class="text-[9px] text-red uppercase">Live_Sync</span>
-</div>
-<div class="flex gap-1">
-<button class="solarized-border bg-base03 p-1 hover:text-cyan transition-all">
-<span class="material-symbols-outlined text-base">tune</span>
-</button>
-<button class="solarized-border bg-cyan px-3 py-1 text-[10px] text-base03 font-bold hover:bg-silver transition-colors">
-                    SHARE_ACCESS
-                </button>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-industrial-orange/10 px-2 py-0.5 border border-industrial-orange/30">
+<div class="w-1.5 h-1.5 rounded-full bg-industrial-orange"></div>
+<span class="text-[9px] text-industrial-orange font-bold">SESSION_ACTIVE: 00:42:15</span>
 </div>
 </div>
 </header>
 <main class="flex flex-1 overflow-hidden">
-<section class="flex-1 flex flex-col solarized-border overflow-hidden">
-<div class="relative flex-1 bg-black flex items-center justify-center group">
-<div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
-<div class="w-full h-full bg-center bg-no-repeat bg-contain" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCOERSdz_Ls3q2QB__wVyu7vzmNCDvDzxstbcw14wWZ3rzcuR-HvApfvgGq3N4G-ngg-YeF-1fUl_BxJmkaUi0ylyhte1Y6mmwPc1dSDXaTb0BfW8rvwrILKPC2z_MR2xQKluxQE5Fqzz01EZf46JinnrGiSSqxexsKR4cZa0FUIc0BxNJfHI6PWLvUKyL67N6umhKRcozSHpqJ109d5XLJx8p0kMuK1a3qX2EV87-FlWY8P5oc85I8jxv6_1Rqlu7IyHWiW2fHA2A');">
+<section class="flex-1 flex flex-col border-r border-console-border overflow-hidden bg-black relative">
+<div class="relative flex-1 flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 scanline pointer-events-none z-10 opacity-40"></div>
+<img alt="Review Content" class="w-full h-full object-cover grayscale opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOERSdz_Ls3q2QB__wVyu7vzmNCDvDzxstbcw14wWZ3rzcuR-HvApfvgGq3N4G-ngg-YeF-1fUl_BxJmkaUi0ylyhte1Y6mmwPc1dSDXaTb0BfW8rvwrILKPC2z_MR2xQKluxQE5Fqzz01EZf46JinnrGiSSqxexsKR4cZa0FUIc0BxNJfHI6PWLvUKyL67N6umhKRcozSHpqJ109d5XLJx8p0kMuK1a3qX2EV87-FlWY8P5oc85I8jxv6_1Rqlu7IyHWiW2fHA2A"/>
+<div class="absolute inset-y-0 left-1/3 z-20 flex justify-center">
+<div class="pin-beam h-full"></div>
 </div>
 <div class="absolute top-4 left-4 flex flex-col gap-1 monospaced-ui text-[10px]">
-<div class="bg-base03/80 px-2 py-0.5 border-l border-cyan text-cyan">SRC: CAM_A_004.RAW</div>
-<div class="bg-base03/80 px-2 py-0.5 border-l border-magenta text-magenta">COLOR: REC.709_D65</div>
-</div>
-<div class="absolute top-4 right-4 monospaced-ui text-right">
-<div class="text-xl font-bold text-silver tabular-nums bg-base03/80 px-3 py-1 border border-base02">00:12:45:12</div>
-<div class="text-[9px] text-base01 mt-1 uppercase">Frame_018348</div>
-</div>
-<div class="opacity-0 group-hover:opacity-100 transition-opacity">
-<button class="p-6 bg-base03/40 border border-cyan text-cyan backdrop-blur-sm">
-<span class="material-symbols-outlined text-4xl">play_arrow</span>
-</button>
+<div class="bg-zinc-900/90 px-2 py-1 border-l-2 border-industrial-orange text-industrial-orange">REL_COORD: X.442 // Y.108</div>
+<div class="bg-zinc-900/90 px-2 py-1 border-l-2 border-industrial-orange text-zinc-400">FRAME_STAMP: 00:08:42:12</div>
 </div>
 </div>
-<div class="h-60 bg-base03 flex flex-col monospaced-ui border-t solarized-border">
-<div class="flex items-center justify-between px-4 py-1.5 border-b solarized-border bg-base02/50">
+<div class="h-40 bg-zinc-950 border-t border-console-border flex flex-col monospaced-ui relative">
+<div class="flex items-center justify-between px-4 py-2 border-b border-console-border bg-zinc-900/50">
 <div class="flex gap-4">
-<button class="text-cyan flex items-center gap-1 text-[10px] hover:text-silver transition-colors">
-<span class="material-symbols-outlined text-xs">add_box</span> MARKER (M)
-                        </button>
-<button class="text-base01 flex items-center gap-1 text-[10px] hover:text-silver">
-<span class="material-symbols-outlined text-xs">content_cut</span> TRIM_MODE
-                        </button>
+<span class="text-zinc-400 text-[10px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-industrial-orange">timeline</span> 
+                            TIMELINE_MICRO_VIEW [SCRUB_LOCKED]
+                        </span>
 </div>
-<div class="flex gap-3 items-center">
-<span class="text-[9px] text-base01">ZOOM_LEVEL: 1:1</span>
-<div class="w-24 h-1 bg-base02"><div class="w-2/3 h-full bg-cyan"></div></div>
+<div class="flex gap-2">
+<span class="text-zinc-600 text-[9px]">MARKER_COUNT: 14</span>
 </div>
 </div>
-<div class="flex-1 relative overflow-hidden">
-<div class="absolute inset-0 grid grid-cols-12 opacity-5 pointer-events-none">
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
-<div class="border-r border-silver"></div>
+<div class="flex-1 relative industrial-grid overflow-hidden flex items-center">
+<div class="absolute top-1/2 left-0 right-0 h-px bg-zinc-800"></div>
+<div class="absolute left-10 pin-container flex flex-col items-center">
+<div class="heavy-pin w-4 h-6 bg-zinc-600 border border-zinc-500 cursor-pointer hover:bg-zinc-400 transition-colors"></div>
 </div>
-<div class="p-2 space-y-1">
-<div class="h-10 border border-base02 bg-base02/20 relative flex items-center">
-<span class="text-[8px] text-base01 absolute left-1 top-1">V1</span>
-<div class="h-full w-1/3 bg-cyan/20 border-x border-cyan/40 mx-8 flex items-center px-2">
-<span class="text-[9px] text-cyan truncate">SCENE_04A_L01</span>
+<div class="absolute left-1/3 pin-container flex flex-col items-center">
+<div class="quick-edit-menu absolute bottom-12 z-50 bg-zinc-900 border border-industrial-orange p-1 flex gap-1 shadow-2xl">
+<button class="px-2 py-1 bg-zinc-800 hover:bg-industrial-orange hover:text-white text-[9px] transition-colors border border-zinc-700">MARK_FIXED</button>
+<button class="px-2 py-1 bg-zinc-800 hover:bg-industrial-orange hover:text-white text-[9px] transition-colors border border-zinc-700">RE-SCREEN</button>
+<button class="px-2 py-1 bg-zinc-800 hover:bg-red-900 hover:text-white text-[9px] transition-colors border border-zinc-700">DELETE</button>
 </div>
-<div class="h-full w-1/2 bg-cyan/10 border-x border-cyan/30 flex items-center px-2 relative">
-<span class="text-[9px] text-cyan/70 truncate">SCENE_04B_COMP</span>
-<div class="absolute left-1/4 top-0 bottom-0 w-[1px] bg-magenta shadow-[0_0_5px_#d33682]">
-<div class="absolute top-0 left-[-3px] w-1.5 h-1.5 bg-magenta"></div>
+<div class="heavy-pin w-4 h-6 bg-industrial-orange border border-white/40 cursor-pointer shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+<div class="mt-2 text-[9px] text-industrial-orange font-bold">#A04</div>
+</div>
+<div class="absolute left-2/3 pin-container flex flex-col items-center">
+<div class="heavy-pin w-4 h-6 bg-zinc-600 border border-zinc-500 cursor-pointer hover:bg-zinc-400 transition-colors"></div>
 </div>
 </div>
+<div class="bg-zinc-900 border-t border-console-border p-2 flex items-center justify-between px-6">
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-zinc-500 text-xl hover:text-industrial-orange">fast_rewind</button>
+<button class="material-symbols-outlined text-zinc-200 text-3xl hover:text-industrial-orange">pause_circle</button>
+<button class="material-symbols-outlined text-zinc-500 text-xl hover:text-industrial-orange">fast_forward</button>
 </div>
-<div class="h-8 border border-base02 bg-base02/10 relative flex items-center">
-<span class="text-[8px] text-base01 absolute left-1 top-1">A1</span>
-<div class="w-full h-full px-12 flex items-center">
-<div class="w-full h-2 bg-blue/10 border-y border-blue/20"></div>
+<div class="flex gap-4 items-center">
+<div class="h-1 w-32 bg-zinc-800">
+<div class="h-full bg-industrial-orange w-1/3"></div>
 </div>
-</div>
-<div class="h-8 border border-base02 bg-base02/10 relative flex items-center">
-<span class="text-[8px] text-base01 absolute left-1 top-1">A2</span>
-<div class="w-full h-full px-12 flex items-center">
-<div class="w-3/4 h-2 bg-blue/10 border-y border-blue/20"></div>
-</div>
-</div>
-</div>
-<div class="absolute top-0 bottom-0 left-[42%] w-[1px] bg-red z-10">
-<div class="absolute top-0 left-[-4px] w-2 h-2 bg-red rotate-45"></div>
-</div>
-</div>
-<div class="bg-base02 border-t solarized-border p-2 flex items-center justify-between">
-<div class="flex items-center gap-4">
-<div class="flex items-center gap-2">
-<button class="material-symbols-outlined text-base01 hover:text-cyan text-lg">skip_previous</button>
-<button class="material-symbols-outlined text-silver hover:text-cyan text-2xl">play_arrow</button>
-<button class="material-symbols-outlined text-base01 hover:text-cyan text-lg">skip_next</button>
-</div>
-<div class="h-4 w-[1px] bg-base01/30"></div>
-<span class="text-[9px] text-cyan font-bold tabular-nums">00:12:45:12 / 00:34:00:00</span>
-</div>
-<div class="flex items-center gap-4 text-[9px] text-base01 uppercase">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-xs">volume_up</span>
-<div class="w-16 h-1 bg-base03"><div class="w-3/4 h-full bg-cyan"></div></div>
-</div>
-<span class="border-l border-base01/30 pl-4">48kHz_PCM</span>
+<span class="text-[9px] text-zinc-400 tabular-nums">00:08:42:12 / 00:24:00:00</span>
 </div>
 </div>
 </div>
 </section>
-<aside class="w-80 solarized-border bg-base03 flex flex-col monospaced-ui overflow-hidden">
-<div class="p-3 border-b solarized-border flex justify-between items-center bg-base02">
-<h3 class="text-[10px] font-bold tracking-widest text-cyan uppercase">Log.Entries</h3>
-<span class="text-[9px] text-base01">COUNT: 04</span>
-</div>
-<div class="p-3 bg-base02/30 border-b solarized-border">
-<div class="flex flex-col gap-2">
-<div class="flex justify-between text-[9px]">
-<span class="text-cyan">00:12:45:12</span>
-<span class="text-base01">@USER_01</span>
-</div>
-<textarea class="bg-base03 solarized-border border-base02 w-full text-[10px] p-2 focus:border-cyan focus:ring-0 placeholder:text-base01 text-silver" placeholder="COMMIT_FEEDBACK..." rows="2"></textarea>
-<div class="flex justify-end">
-<button class="px-3 py-1 bg-cyan text-base03 text-[9px] font-bold hover:bg-silver transition-colors">SUBMIT_LOG</button>
-</div>
-</div>
-</div>
-<div class="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-2">
-<div class="solarized-border bg-base02/20 p-2.5 border-l-2 border-l-magenta">
-<div class="flex justify-between items-start mb-1">
+<aside class="w-96 bg-obsidian-slate flex flex-col overflow-hidden">
+<div class="p-3 border-b border-console-border flex justify-between items-center bg-zinc-900/30 monospaced-ui">
 <div class="flex items-center gap-2">
-<input class="w-3 h-3 bg-base03 border-base01 text-cyan focus:ring-0 rounded-none" type="checkbox"/>
-<span class="text-[10px] font-bold text-magenta">00:08:12:04</span>
+<span class="w-2 h-2 bg-industrial-orange"></span>
+<h3 class="text-[11px] font-bold tracking-widest text-industrial-orange">PIN_LOG_SESSION</h3>
 </div>
-<span class="text-[8px] text-base01">@PRODUCER</span>
+<span class="text-[9px] text-zinc-600 font-mono">ID: 001-A04</span>
 </div>
-<p class="text-[10px] text-silver leading-normal lowercase">Black point in the shadow area feels too crushed. Lift slightly for more detail.</p>
+<div class="flex-1 overflow-y-auto p-4 terminal-text text-[11px] bg-black/40">
+<div class="space-y-4">
+<div class="border-l-2 border-industrial-orange pl-3 py-1">
+<p class="text-zinc-500 text-[9px]">SELECTED_PIN [A04]</p>
+<p class="text-zinc-200 font-ibm font-bold">ANOMALY DETECTED: LIGHT_LEAK_02</p>
+<p class="text-zinc-500 mt-1">Status: <span class="text-yellow-500">PENDING_REVIEW</span></p>
 </div>
-<div class="solarized-border bg-base02/20 p-2.5 border-l-2 border-l-violet">
-<div class="flex justify-between items-start mb-1">
-<div class="flex items-center gap-2">
-<input class="w-3 h-3 bg-base03 border-base01 text-cyan focus:ring-0 rounded-none" type="checkbox"/>
-<span class="text-[10px] font-bold text-violet">00:15:30:00</span>
-</div>
-<span class="text-[8px] text-base01">@VFX_SUP</span>
-</div>
-<p class="text-[10px] text-silver leading-normal lowercase">Noise grain on the plate doesn't match the cg element. Match 4K noise profile.</p>
-</div>
-<div class="solarized-border bg-base02/20 p-2.5 border-l-2 border-l-cyan">
-<div class="flex justify-between items-start mb-1">
-<div class="flex items-center gap-2">
-<input class="w-3 h-3 bg-base03 border-base01 text-cyan focus:ring-0 rounded-none" type="checkbox"/>
-<span class="text-[10px] font-bold text-cyan">00:22:11:05</span>
-</div>
-<span class="text-[8px] text-base01">@EDITOR</span>
-</div>
-<p class="text-[10px] text-silver leading-normal lowercase">Check frame overlap on this transition. Possible duplicate frame at end of clip.</p>
-</div>
-<div class="solarized-border bg-base02/10 p-2.5 border-l-2 border-l-base01 opacity-40">
-<div class="flex justify-between items-start mb-1">
-<div class="flex items-center gap-2">
-<input checked="" class="w-3 h-3 bg-base03 border-base01 text-base01 focus:ring-0 rounded-none" type="checkbox"/>
-<span class="text-[10px] font-bold text-base01">00:01:05:00</span>
+<div class="space-y-2">
+<p class="text-zinc-600 text-[10px]">EVENT_HISTORY</p>
+<div class="space-y-1 text-[10px]">
+<p class="text-zinc-500">[00:08:42] <span class="text-zinc-400">PIN_PLACED: USER_01</span></p>
+<p class="text-zinc-500">[00:08:45] <span class="text-zinc-400">ATTACHED_NOTE: "Check focal length"</span></p>
+<p class="text-zinc-500">[00:08:50] <span class="text-industrial-orange">SYNCED_TO_POCKETBASE</span></p>
 </div>
 </div>
-<p class="text-[10px] text-base01 leading-normal line-through lowercase">Initial splash screen duration is too short.</p>
+<div class="mt-6 p-3 border border-zinc-800 bg-zinc-900/50">
+<p class="text-zinc-500 text-[10px] mb-2 uppercase">PIN_METADATA:</p>
+<div class="grid grid-cols-2 gap-2 text-[10px]">
+<div class="text-zinc-600">LAYER: <span class="text-zinc-400">VFX_01</span></div>
+<div class="text-zinc-600">PRIO: <span class="text-zinc-400">HIGH</span></div>
+<div class="text-zinc-600">TAGS: <span class="text-zinc-400">#COLOR, #LIGHT</span></div>
 </div>
 </div>
-<div class="p-3 bg-base02 solarized-border grid grid-cols-2 gap-y-2 text-[8px]">
-<div class="flex flex-col">
-<span class="text-base01">BUFFER_PIPE</span>
-<span class="text-cyan">CONNECTED_10G</span>
 </div>
-<div class="flex flex-col">
-<span class="text-base01">LATENCY</span>
-<span class="text-cyan">14MS</span>
 </div>
-<div class="flex flex-col col-span-2">
-<span class="text-base01">CLIENT_HNDL</span>
-<span class="text-silver">PRJ_X_SOLARIZED_DARK</span>
+<div class="p-6 border-t border-console-border flex flex-col items-center">
+<button class="w-full group relative transition-all active:translate-y-0.5 border-2 border-industrial-orange bg-zinc-900 p-4 shadow-[4px_4px_0px_#18181b] hover:bg-industrial-orange hover:text-black">
+<div class="flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">save</span>
+<span class="monospaced-ui font-bold text-xs">COMMIT_SESSION_CHANGES</span>
+</div>
+</button>
+</div>
+<div class="p-4 bg-zinc-950 border-t border-console-border grid grid-cols-2 gap-x-4 gap-y-3 text-[9px] monospaced-ui">
+<div class="flex flex-col gap-0.5">
+<span class="text-zinc-600">CONNECTION</span>
+<span class="text-green-500">ESTABLISHED</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-zinc-600">SYNC_LATENCY</span>
+<span class="text-zinc-400">14MS</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-zinc-600">STORAGE_NODE</span>
+<span class="text-industrial-orange/80">POCKETBASE.INT</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="text-zinc-600">UI_VARIANT</span>
+<span class="text-zinc-400">PIN_MOD_03</span>
 </div>
 </div>
 </aside>
